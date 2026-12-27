@@ -1,26 +1,16 @@
-CRYPTO RADAR 51 — protótipo web mobile
+CRYPTO RADAR 51 — versão pessoal inicial
 
-ARQUIVOS
-- index.html: painel e motor de indicadores no navegador.
-- manifest.webmanifest e icon.svg: instalação como app web (PWA).
-- sw.js: cache básico da interface.
+- Painel web instalável (PWA) para Android/desktop.
+- Busca candles públicos da BingX Futures para BTC-USDT, ETH-USDT e SOL-USDT.
+- Analisa 15m, 1h e 4h; usa candles fechados.
+- Atualiza a cada 60 segundos somente enquanto a página estiver visível/aberta.
+- Sons LONG e SHORT diferentes: clique em “Ativar sons LONG/SHORT” uma vez após abrir o site.
+- O primeiro carregamento estabelece uma referência e não dispara um falso alerta inicial.
+- Nenhuma chave de API, login ou permissão de negociação é necessária.
+- Nenhuma ordem é enviada.
 
-COMO PUBLICAR
-1. Publique TODOS os arquivos desta pasta em um host HTTPS estático (por exemplo, GitHub Pages ou Netlify).
-2. Abra o endereço HTTPS no Chrome do Android.
-3. Menu ⋮ > Adicionar à tela inicial / Instalar app.
-4. Abra pelo ícone criado.
-5. Toque em Ativar notificações para permitir avisos enquanto o app estiver aberto/em execução conforme suporte do Android/navegador.
-
-DADOS
-- Usa endpoints públicos de candles de BingX USDT-M Futures: /openApi/swap/v3/quote/klines.
-- Não usa API key, senha, carteira ou permissão de negociação.
-- Faz 9 consultas (3 ativos x 3 intervalos) ao atualizar; intervalo automático de 60 segundos.
-- Só calcula com candles fechados e exige pelo menos 210 candles por timeframe.
-
-LIMITAÇÕES IMPORTANTES
-- Protótipo experimental; a disponibilidade via navegador depende de CORS/rede e política da BingX.
-- Se o navegador bloquear a chamada, será necessário um pequeno backend/proxy HTTPS; não cole chaves privadas no HTML.
-- Notificações web podem depender de o app estar instalado/aberto e das limitações de bateria do Android. Não é serviço de alerta garantido em segundo plano.
-- Pontuação é regra técnica experimental, não probabilidade de lucro. Testar em histórico e simulação antes de qualquer operação.
-- Não executa ordens.
+Limitações importantes:
+- Este é um protótipo experimental; os sinais precisam ser validados por backtest e conta demo.
+- Alertas e sons funcionam enquanto a página estiver aberta e visível. Ao fechar ou deixar a aba em segundo plano, a análise pausa.
+- O gráfico desenha candles fechados; não é um terminal profissional nem mostra fluxo tick-a-tick.
+- Pontuação não é probabilidade de acerto.
